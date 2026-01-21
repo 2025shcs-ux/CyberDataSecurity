@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Child Data Security 🔐</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 390px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+            animation: slideUp 0.9s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title {
+            text-align: center;
+            font-size: 25px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 22px;
+        }
+
+        .input-box {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .input-box span {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+        }
+
+        .input-box input,
+        .input-box textarea {
+            width: 100%;
+            padding: 11px 12px 11px 38px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-box textarea {
+            resize: none;
+            height: 85px;
+        }
+
+        .input-box input:focus,
+        .input-box textarea:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 2px rgba(102,126,234,0.25);
+        }
+
+        .consent {
+            font-size: 12px;
+            margin: 12px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .consent input {
+            cursor: pointer;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        .btn:hover {
+            opacity: 0.92;
+            transform: scale(1.03);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 11px;
+            color: #999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form class="card" onsubmit="return validateForm()">
+        <div class="title">🛡️ Child Data Security</div>
+        <div class="subtitle">Protecting children. Securing futures 💙</div>
+
+        <div class="input-box">
+            <span>👶</span>
+            <input type="text" id="childName" placeholder="Child Name">
+        </div>
+
+        <div class="input-box">
+            <span>🎂</span>
+            <input type="number" id="age" placeholder="Age">
+        </div>
+
+        <div class="input-box">
+            <span>📧</span>
+            <input type="email" id="email" placeholder="Parent Email">
+        </div>
+
+        <div class="input-box">
+            <span>🔐</span>
+            <textarea id="sensitive" placeholder="Sensitive Information"></textarea>
+        </div>
+
+        <div class="consent">
+            <input type="checkbox" id="consent">
+            <label for="consent">I am the parent/guardian and I give consent</label>
+        </div>
+
+        <button class="btn">🚀 Submit Securely</button>
+
+        <div class="footer">
+            © 2026 | Designed & Developed by <b>Manan Bansal</b>
+        </div>
+    </form>
+
+    <script>
+        function validateForm() {
+            let name = document.getElementById("childName").value;
+            let age = document.getElementById("age").value;
+            let email = document.getElementById("email").value;
+            let consent = document.getElementById("consent").checked;
+
+            if (name === "" || age === "" || email === "") {
+                alert("⚠️ Please fill all required fields");
+                return false;
+            }
+
+            if (!consent) {
+                alert("❌ Parental consent is mandatory");
+                return false;
+            }
+
+            alert("✅ Data submitted securely by Manan Bansal!");
+            return true;
+        }
+    </script>
+
+</body>
+</html>
